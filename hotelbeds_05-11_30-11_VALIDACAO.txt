@@ -1,114 +1,88 @@
 ==============================================================================
 HOTELBEDS - RELATORIO DE VALIDACAO DO LOTE 05-11 a 30-11 (2026)
 Hotel Oslo, Lda - Coimbra | Cliente: HotelBeds Spain, S.L.U. (NIF B-28916765)
-Gerado em: 02-12-2026 15:36:43 UTC
+Gerado em: 03-12-2026 13:53:23 UTC
+VERSAO 2 - inclui as 4 faturas corrigidas pela Lurdes (substitui a versao 1)
 ==============================================================================
 
-1. AMBITO E RESULTADO
+1. O QUE MUDOU NESTA VERSAO
 ------------------------------------------------------------------------------
-   Periodo de EMISSAO: 05-11-2026 a 30-11-2026
+   A versao 1 deste lote tinha 58 faturas / 12.037,50 EUR e deixava 4 de
+   fora por lhes faltar um campo obrigatorio. A Lurdes corrigiu as quatro.
+
+   A correccao NAO foi feita por edicao: as faturas finais nao se editam.
+   Em 02-12 foram anuladas por nota de credito e reemitidas com numero novo.
+   Confirmei isso documento a documento: as quatro originais mantem o
+   saft_hash de 02-12 e passaram a 'settled' com to_pay 0,00; as quatro
+   notas de credito somam exactamente 498,65 EUR, o valor que faltava.
+
+      original      NC      reemissao   o que foi corrigido
+      147447     -> 4211 -> 148086      hospede: era 'HotelBeds Spain, S.L',
+                                        passou a JOAN CLOSAS JUNYENT
+      147698     -> 4212 -> 148087      acrescentado booking 59-6007759
+      147697     -> 4213 -> 148088      acrescentado booking 59-6007759
+      147955     -> 4214 -> 148089      acrescentado booking 59-6051234
+
+   Em todas elas o valor, as noites e os quartos sao iguais aos das
+   originais, verificado linha a linha. As 148087 e 148088 partilham o
+   booking 59-6007759 por serem o mesmo casal (folio 141983).
+
+   LOTE AGORA: 62 faturas / 12.536,15 EUR
+      58 faturas de Novembro (as da versao 1, inalteradas)
+    +  4 reemissoes de 02-12 que substituem as 4 retidas
+      12.037,50 + 498,65 = 12.536,15 EUR
+
+   NOTA SOBRE AS DATAS: as reemissoes tem data de emissao 02-12, por isso o
+   CSV tem quatro linhas com data de fatura de Dezembro, apesar de o lote
+   ser de Novembro. E correcto: a data no ficheiro e a data real do
+   documento, e as estadias sao de Novembro (17-11, 22-11, 27-11 e 28-11).
+
+   SE A VERSAO 1 JA FOI CARREGADA: pode submeter este ficheiro sem receio.
+   As 58 que ja estiverem no portal devolvem o erro 110006 ('Factura ja
+   existem') e nada e carregado em duplicado; so as 4 novas entram. Foi
+   isso que aconteceu com o lote de Outubro em 07-11.
+
+2. AMBITO
+------------------------------------------------------------------------------
+   Periodo de EMISSAO: 05-11-2026 a 30-11-2026, mais as 4 reemissoes de
+   02-12 que corrigem faturas desse periodo.
    (continua o lote 08-10/04-11, que terminou com a fatura 146843)
 
-   Faturas Hotelbeds emitidas no periodo .... 65
-      das quais anuladas por nota de credito .  3   (nao entram)
-      das quais retidas por falta de dados ..   4   (nao entram, ver ponto 4)
-   FATURAS NO CSV ........................... 58
-   Linhas no CSV (1 por noite) .............. 140
-   Valor total c/IVA ........................ 12.037,50 EUR
+   Faturas Hotelbeds emitidas em 05-11/30-11 .... 65
+      anuladas por nota de credito ..............  7   (nao entram)
+   + reemissoes de 02-12 .........................  4
+   = FATURAS NO CSV .............................. 62
+   Linhas no CSV (1 por noite) ................... 145
+   Valor total c/IVA ............................. 12.536,15 EUR
 
-   Reconciliacao do valor:
-      65 faturas emitidas .................. 12.913,11 EUR
-      - 3 anuladas por nota de credito .....    376,96 EUR
-      - 4 retidas ..........................    498,65 EUR
-      = a carregar .........................  12.037,50 EUR
-
-2. COMO FOI APURADO O UNIVERSO
+3. AS 7 FATURAS ANULADAS POR NOTA DE CREDITO
 ------------------------------------------------------------------------------
-   Varrimento 04-11 -> 30-11 pelo nome do cliente, so faturas: 66 documentos,
-   numa unica pagina (sem truncagem). Desses, 146843 e de 04-11 e JA foi
-   carregada no lote anterior, pelo que sobram 65 faturas novas.
-   Consulta separada de notas de credito e notas de debito no periodo: 5
-   notas de credito, todas tratadas no ponto 3.
-   A soma das 65 faturas recolhidas uma a uma (12.913,11 EUR) coincide ao
-   centimo com o total que a listagem devolveu.
+   Nenhuma nota de credito vai ao portal, porque todas rectificam faturas
+   que nunca foram carregadas. Carregar a nota sozinha seria pedir ao portal
+   para rectificar uma fatura que ele nao tem.
 
-   CONTINUIDADE: a consulta comecou em 04-11, um dia antes do inicio do lote,
-   e devolveu apenas a 146843, ja carregada. Nao ha lacuna nem sobreposicao.
-   Ultima fatura Hotelbeds do mes: 147955, de 29-11. Nao houve faturas
-   Hotelbeds em 30-11, pelo que o lote fecha o mes de Novembro.
-
-3. NOTAS DE CREDITO - 5 no periodo, nenhuma vai para o portal
-------------------------------------------------------------------------------
-   Pela primeira vez neste acompanhamento ha notas de credito no lote. Todas
-   foram abertas documento a documento para identificar a fatura que
-   rectificam (campo owner_invoice_id do InvoiceXpress):
-
-   3.1 Duas anulam faturas de OUTUBRO que nunca foram carregadas
-       NC 4162 (05-11, 109,60) -> fatura 145405, folio 142608
-       NC 4163 (05-11, 117,60) -> fatura 145773, folio 138210
-          observacao da 4163: 'factura errada'
-       Estas duas faturas sao exactamente as que foram retiradas do lote
-       08-10/04-11 a seu pedido e marcadas como 'excluded_final'. Agora
-       sabe-se porque: foram anuladas por nota de credito.
-       Como NUNCA foram carregadas no portal, nao ha nada para rectificar
-       la: as notas tambem NAO entram.
-
-       E as reemissoes ESTAO neste lote e VAO ser carregadas:
-          146933 (05-11, 109,60) - mesmo folio 142608, mesma hospede,
-                 mesma noite 11-10 quarto 110, mesmo booking 59-6032879
-          146934 (05-11, 117,60) - mesmo folio 138210, mesmo hospede,
-                 mesma noite 17-10 quarto 103, mesmo booking 59-5857323
-       Ou seja, a receita nao se perdeu: entra agora, pelos numeros certos.
-
-   3.2 Tres anulam faturas DESTE lote, ainda nao carregadas
+   3.1 Tres cancelamentos sem reemissao - nada a cobrar
        NC 4176 (14-11, 104,12) -> 147245 | Pedro Busato | folio 144265
-          motivo: 'ricardo aceitou cancelamento do cliente - direito
-          arrependimento'
+          'ricardo aceitou cancelamento do cliente - direito arrependimento'
        NC 4178 (17-11,  90,44) -> 147300 | Pedro Serrano Penalver | 144486
-          motivo: 'Ricardo, aceitou cancelamento gratuito.'
+          'Ricardo, aceitou cancelamento gratuito.'
        NC 4177 (17-11, 182,40) -> 147419 | LINDA LEA MARKERT | folio 141399
-          motivo: '20% nao aplicado'
+          '20% nao aplicado' - esta TEM substituicao no lote, a 147420
+          (145,92 EUR), com os 20% aplicados: 86,04 x 0,80 = 68,83 por
+          noite. O valor correcto desta estadia e cobrado.
 
-       Nos tres casos a fatura e a nota anulam-se e nenhuma das duas foi
-       carregada, pelo que o par sai inteiro do lote. Carregar a nota
-       sozinha seria pedir ao portal para rectificar uma fatura que ele
-       nao tem, e seria recusada.
+   3.2 Quatro anuladas e reemitidas em 02-12 - ver ponto 1
+       NC 4211 (02-12,  87,20) -> 147447  -> reemitida como 148086
+       NC 4212 (02-12,  71,44) -> 147698  -> reemitida como 148087
+       NC 4213 (02-12, 108,00) -> 147697  -> reemitida como 148088
+       NC 4214 (02-12, 232,01) -> 147955  -> reemitida como 148089
 
-       A 147419 tem substituicao JA NESTE LOTE: a 147420 (17-11, 145,92),
-       mesmo folio 141399, mesma hospede, mesmo booking 59-5986278, mesmas
-       noites 15-11 e 16-11 no quarto 412, mas a 68,83 por noite em vez de
-       86,04 - exactamente os 20% que faltavam (86,04 x 0,80 = 68,83).
-       Portanto o valor correcto desta estadia E cobrado, pela 147420.
-       As 147245 e 147300 sao cancelamentos: nao ha nada a cobrar.
+   3.3 Duas de Outubro, ja tratadas no lote anterior
+       NC 4162 e 4163 (05-11) anulam as faturas 145405 e 145773, de
+       Outubro, retiradas do lote 08-10/04-11 a pedido do utilizador. As
+       reemissoes 146933 e 146934 estao NESTE lote e vao ser carregadas.
 
-4. QUATRO FATURAS RETIDAS - precisam de informacao sua
-------------------------------------------------------------------------------
-   Nao foram incluidas porque lhes falta um campo obrigatorio do formato.
-   Nao as inventei nem deixei o campo em branco, porque o portal recusaria.
-
-   4.1 Sem referencia de booking Hotelbeds nas observacoes (3 faturas)
-       O campo 'Booking Nº' e obrigatorio e nestas o InvoiceXpress nao tem
-       a linha 'Hotelbeds 59-...'.
-          147697 | 23-11 | LEANDRO CERANTOLA CAMBRA | folio 141983 | 108,00
-          147698 | 23-11 | ALICE NABRUZZI CAMBRA    | folio 141983 |  71,44
-             (estas duas partilham o folio 141983: e o mesmo casal)
-          147955 | 29-11 | JOSE AMERICO MOREIRA DOS SANTOS | 143071 | 232,01
-             (nesta a observacao diz 'Hotelbeds' mas sem numero)
-       -> Preciso do numero de reserva (59-......) de cada uma.
-
-   4.2 Nome do hospede e a agencia, nao uma pessoa (1 fatura)
-          147447 | 18-11 | folio 144077 | booking 59-6085837 | 87,20
-          noite 17-11, quarto 113
-       A observacao tem 'Customer: HotelBeds Spain, S.L' em vez do nome do
-       hospede. A regra do formato e clara: o 'Costumer Name' e o nome do
-       hospede e nunca 'Hotelbeds'. E o mesmo caso da fatura 142030 em
-       Outubro, que resolveu dando o nome HEEKYUNG CHOI.
-       -> Preciso do nome do hospede desta reserva.
-
-   Assim que me der estes dados, acrescento as quatro ao lote (498,65 EUR)
-   e volto a gerar os ficheiros. Nao e preciso refazer nada do que ja esta.
-
-5. REGRAS APLICADAS (formato do portal Hotelbeds)
+4. REGRAS APLICADAS (formato do portal Hotelbeds)
 ------------------------------------------------------------------------------
    - 16 colunas, separador ';', decimal ',', datas dd-mm-aaaa
    - UTF-8 SEM BOM, sem linha de cabecalho
@@ -119,22 +93,23 @@ Gerado em: 02-12-2026 15:36:43 UTC
    - Costumer Name = nome do hospede (nunca 'Hotelbeds')
    - Apenas linhas de alojamento ('Quartos'); Services Description = Accommodation
 
-6. VERIFICACOES AUTOMATICAS AO FICHEIRO JA ESCRITO
+5. VERIFICACOES AUTOMATICAS AO FICHEIRO JA ESCRITO
 ------------------------------------------------------------------------------
-   [OK] Todas as linhas tem 16 colunas .................. 140/140
+   [OK] Todas as linhas tem 16 colunas .................. 145/145
    [OK] Ficheiro em UTF-8 SEM BOM (verificado ao byte)
-   [OK] soma(Line total) == Invoice total nas faturas ... 58/58
-   [OK] Soma dos Invoice total = 12.037,50 EUR
-   [OK] Nenhuma das 3 anuladas nem das 4 retidas aparece no CSV
+   [OK] soma(Line total) == Invoice total nas faturas ... 62/62
+   [OK] Soma dos Invoice total = 12.536,15 EUR
+   [OK] Nenhuma das 7 faturas anuladas aparece no CSV
    [OK] Nenhuma linha com Booking Nº ou Costumer Name vazio
+   [OK] Nenhum 'Hotelbeds' no campo do nome do hospede
    [OK] Nenhum documento anulado, rascunho ou de outro cliente incluido
 
-7. AJUSTES DE ARREDONDAMENTO (1 centimo)
+6. AJUSTES DE ARREDONDAMENTO (1 centimo)
 ------------------------------------------------------------------------------
    O InvoiceXpress guarda valores SEM IVA; o portal exige COM IVA. Calcula-se
    liquido x 1,06, arredonda-se cada noite e a diferenca de centimos face ao
    total da fatura vai para a ULTIMA linha, para que soma == total.
-   Faturas com ajuste: 20 de 58
+   Faturas com ajuste: 21 de 62
       146898: -0,01 EUR
       146955: -0,01 EUR
       146956: -0,01 EUR
@@ -155,80 +130,83 @@ Gerado em: 02-12-2026 15:36:43 UTC
       147593: 0,01 EUR
       147874: 0,01 EUR
       147912: -0,01 EUR
+      148089: -0,01 EUR
    Assinalados a amarelo no Excel.
 
-8. DATAS DE FATURA (regra do erro 110004)
+7. DATAS DE FATURA (regra do erro 110004)
 ------------------------------------------------------------------------------
-   Verificado check-out = ultima noite + 1 dia nas 58 faturas.
+   Verificado check-out = ultima noite + 1 dia nas 62 faturas.
    Faturas que precisaram de correccao de data: 0 (nenhuma).
+   Nas 4 reemissoes a folga e grande: emitidas em 02-12 para estadias que
+   terminaram em Novembro.
 
-9. PARECE DUPLICADO MAS NAO E
+8. PARECE DUPLICADO MAS NAO E
 ------------------------------------------------------------------------------
-   9.1 147420 e 147421, ambas de 145,92 EUR em 17-11
+   8.1 148087 e 148088, mesmo booking 59-6007759
+       Mesmo folio 141983, mesmo casal (ALICE e LEANDRO CERANTOLA CAMBRA),
+       quartos 204 e 202 na mesma noite de 22-11. Duas pessoas, dois
+       quartos, um booking.
+
+   8.2 147420 e 147421, ambas de 145,92 EUR em 17-11
        147420 LINDA LEA MARKERT (folio 141399, quarto 412)
        147421 ELEANOR ADAMS LEWIS (folio 141738, quarto 413)
-       Hospedes, folios e quartos diferentes; o valor coincide porque e a
-       mesma tarifa com o mesmo desconto.
+       Hospedes, folios e quartos diferentes; valor igual por ser a mesma
+       tarifa com o mesmo desconto.
 
-   9.2 147244 e 147245, ambas 'Pedro Busato' em 13-11
-       Folios diferentes (144254 e 144265) e bookings diferentes. A 147245
-       foi anulada (NC 4176) e sai; a 147244 fica. Nao sao a mesma estadia.
+   8.3 147302, 147303 e 147304, todas de 519,87 EUR em 14-11
+       Folios 142849/142850/142851, bookings 59-6043884/85/86, quartos 203,
+       204 e 207. Grupo de tres quartos, mesma tarifa, mesmas seis noites.
 
-   9.3 147302, 147303 e 147304, todas de 519,87 EUR em 14-11
-       Folios 142849, 142850 e 142851, bookings 59-6043884/85/86, quartos
-       203, 204 e 207. E um grupo de tres quartos com a mesma tarifa para as
-       mesmas seis noites. Nao e uma linha repetida tres vezes.
-
-   9.4 147445 e 147446, ambas de 147,45 EUR em 18-11
+   8.4 147445 e 147446, ambas de 147,45 EUR em 18-11
        Folios 140020 e 140021, quartos 106 e 107, hospedes diferentes.
 
-   9.5 Faturas com varias linhas na MESMA noite (quartos diferentes)
-       147130 (09-11: quartos 103 e 101)
-       147417 (16-11: quartos 405 e 410)
-       147553 (19-11: quartos 313, 312, 213 e 212)
-       147206 (11-11: duas linhas, ambas sem nº de quarto - ver 10.1)
-       147912 (quartos 203 e 204, tres noites cada)
+   8.5 Faturas com varias linhas na MESMA noite (quartos diferentes)
+       147130 (09-11: 103 e 101) | 147417 (16-11: 405 e 410)
+       147553 (19-11: 313, 312, 213 e 212) | 147912 (203 e 204, 3 noites)
+       147206 (11-11: duas linhas, ambas sem nº de quarto - ver 9.1)
 
-   9.6 Noites de Outubro em faturas de Novembro
-       146933 (noite de 11-10) e 146934 (noite de 17-10) sao as reemissoes
-       descritas em 3.1. Entram por serem faturas emitidas em Novembro, e a
-       estadia ser de Outubro nao as duplica: as originais nunca foram
-       carregadas.
+   8.6 Noites de Outubro em faturas de Novembro
+       146933 (noite de 11-10) e 146934 (noite de 17-10): reemissoes das
+       faturas de Outubro anuladas. As originais nunca foram carregadas.
 
-   9.7 Estadias longas (nao sao duplicacao)
-       147307 ANDREI GUEDES MONTEIRO - 10 noites no quarto 213, 795,00 EUR
+   8.7 Estadias longas (nao sao duplicacao)
+       147307 ANDREI GUEDES MONTEIRO - 10 noites no 213, 795,00 EUR
        147246 NUNO A OLIVEIRA DA SILVA LOIO - 9 noites no 112, 820,82 EUR
-       147383 TADEUSZ WODZICZKA - 7 noites no 105, 828,00 EUR
-       A 147383 e a fatura mais alta do lote.
+       147383 TADEUSZ WODZICZKA - 7 noites no 105, 828,00 EUR (a mais alta)
 
-10. PONTOS A CONFIRMAR PELO UTILIZADOR
+9. PONTOS A CONFIRMAR PELO UTILIZADOR
 ------------------------------------------------------------------------------
-   10.1 Tres linhas de alojamento sem numero de quarto no InvoiceXpress
+   9.1 Tres linhas de alojamento sem numero de quarto no InvoiceXpress
            fatura 147206, noite 2026-11-11
            fatura 147206, noite 2026-11-11
            fatura 147244, noite 2026-11-11
         Nao afecta o CSV (o formato nao tem coluna de quarto); aparece como
         '(sem nº)' no Excel. Vale a pena corrigir no PMS.
 
-   10.2 As quatro faturas retidas do ponto 4, a aguardar dados.
+   9.2 PROXIMO LOTE - comeca em 01-12. Ha ja tres faturas Hotelbeds de
+        Dezembro que NAO entram neste lote:
+           148035 | 01-12 | 224,95 EUR
+           148107 | 03-12 | 147,45 EUR
+        e as 4 reemissoes (148086-148089) que JA vao neste lote. O registo
+        anti-duplicacao tem essas quatro registadas como parte deste lote,
+        pelo que o varrimento de Dezembro as vai saltar automaticamente.
 
-   10.3 O lote 17-09/07-10 (65 faturas) continua 'prepared' no registo desde
-        07-10, sem confirmacao de carregamento. Ha agora uma forma segura de
-        saber: submeta-o outra vez. Se vier erro 110006 em todas as linhas,
-        ja estava carregado e fica confirmado; se carregar, era o que
-        faltava. Nos dois casos nao ha duplicacao possivel - foi o que
-        aconteceu com este lote de Outubro em 07-11.
+   9.3 O lote 17-09/07-10 (65 faturas) continua 'prepared' no registo desde
+        07-10, sem confirmacao. Submeta-o outra vez: se vier erro 110006 em
+        todas as linhas, ja estava carregado e fica confirmado; se carregar,
+        era o que faltava. Nos dois casos nao ha duplicacao possivel.
 
-11. FICHEIROS DESTE LOTE
+10. FICHEIROS DESTE LOTE
 ------------------------------------------------------------------------------
    hotelbeds_05-11_30-11_COM_IVA.csv ....... carregar no portal Hotelbeds
+                                              (substitui a versao de 58)
    hotelbeds_05-11_30-11_revisao.xlsx ...... verificacao humana (2 folhas; as
-                                              7 faturas fora do CSV aparecem a
-                                              laranja sob a linha de TOTAL)
+                                              7 anuladas aparecem a laranja
+                                              sob a linha de TOTAL)
    hotelbeds_05-11_30-11_VALIDACAO.txt ..... este relatorio
    hotelbeds_upload_registry.csv ............ registo anti-duplicacao
 
-12. DISTRIBUICAO POR DIA DE EMISSAO (so as 58 do CSV)
+11. DISTRIBUICAO POR DATA DE EMISSAO (as 62 do CSV)
 ------------------------------------------------------------------------------
    05-11-2026 ....  5 fatura(s)
    06-11-2026 ....  4 fatura(s)
@@ -251,11 +229,13 @@ Gerado em: 02-12-2026 15:36:43 UTC
    27-11-2026 ....  4 fatura(s)
    28-11-2026 ....  2 fatura(s)
    29-11-2026 ....  2 fatura(s)
-   Sem faturas Hotelbeds: 09-11, 15-11, 22-11, 24-11, 30-11.
+   02-12-2026 ....  4 fatura(s)
+   Sem faturas Hotelbeds em Novembro: 09-11, 15-11, 22-11, 24-11, 30-11.
+   As 4 de 02-12 sao as reemissoes do ponto 1.
 
 ==============================================================================
-CONCLUSAO: lote pronto a carregar, 58 faturas / 12.037,50 EUR.
-Nenhum erro bloqueante. Ficam 4 faturas a aguardar dados (498,65 EUR) e as
-3 anuladas por nota de credito sao para esquecer: nada a cobrar.
+CONCLUSAO: lote pronto a carregar, 62 faturas / 12.536,15 EUR.
+Nenhum erro bloqueante e nada a aguardar: as 4 situacoes ficaram resolvidas.
+As 3 anuladas sem reemissao sao para esquecer - nada a cobrar.
 Depois do carregamento, confirmar para o registo passar a 'uploaded'.
 ==============================================================================
