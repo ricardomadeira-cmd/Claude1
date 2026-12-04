@@ -2,7 +2,7 @@
 HOTELBEDS - RELATORIO DE VALIDACAO DO LOTE 05-11 a 02-12 (2026)
 Hotel Oslo, Lda - Coimbra | Cliente: HotelBeds Spain, S.L.U. (NIF B-28916765)
 Gerado em: 03-12-2026 16:00:43 UTC
-VERSAO 3 - periodo estendido a 02-12 a pedido do utilizador
+VERSAO 4 - carregado em 04-12: 60 aceites, 3 recusadas (ver secao 13)
 ==============================================================================
 
 1. O QUE MUDOU NESTA VERSAO
@@ -247,10 +247,74 @@ VERSAO 3 - periodo estendido a 02-12 a pedido do utilizador
    Sem faturas Hotelbeds em Novembro: 09-11, 15-11, 22-11, 24-11, 30-11.
    A de 01-12 e a 148035 e as 4 de 02-12 sao as reemissoes do ponto 1.
 
+13. RESULTADO DO CARREGAMENTO NO PORTAL (04-12-2026)
+------------------------------------------------------------------------------
+   Ficheiro submetido: hotelbeds_05-11_02-12_COM_IVA.csv
+   Emission: Fri Dec 04 12:43:04 CET 2026
+   Processed: 60 | No processed: 3
+
+   Conciliacao: 60 + 3 = 63, exactamente as faturas do nosso CSV. O portal
+   conta por fatura, nao por linha.
+
+   ACEITES ...... 60 faturas ... 12.440,42 EUR
+   RECUSADAS .....  3 faturas ....  320,68 EUR
+
+   As 3 recusadas deram erro 52000 no passo Upload. Desta vez o portal
+   enviou tambem o detalhe das regras de negocio - era exactamente isso que
+   faltava nos erros 52000 anteriores, em que nao era possivel saber a causa.
+   As tres falharam pela MESMA razao, com duas mensagens cada:
+
+      MSG_HOTELBEDS_FACTURA_WS ...... "Invoice NOT Matched"
+      MSG_HOTELBEDS_LINEAFACTURA_WS . "Booking cancelled without charge
+                                       pending", codigo E003
+
+      146933 | reserva 59-6032879 | 109,60 EUR
+      146934 | reserva 59-5857323 | 117,60 EUR
+      147244 | reserva 59-6090859 |  93,48 EUR
+
+   LEITURA: a Hotelbeds nao esta a dizer que o ficheiro esta mal. Esta a
+   dizer que, no sistema dela, estas tres reservas foram CANCELADAS SEM
+   VALOR A PAGAR. Nao ha nada a facturar nelas, por isso recusa as faturas.
+   Reenviar o mesmo conteudo vai falhar outra vez.
+
+   O QUE ISTO REVELA, E E IMPORTANTE:
+
+   146933 e 146934 sao as REEMISSOES das faturas 145405 e 145773, de Outubro,
+   que foram anuladas em 05-11 pelas notas de credito 4162 e 4163 - a 4163
+   com a observacao 'factura errada'. Ou seja: pensou-se que a fatura estava
+   errada e reemitiu-se a mesma estadia. A Hotelbeds agora esclarece que o
+   problema nao era a fatura: as reservas foram canceladas gratuitamente.
+   Reemitir foi o passo errado - estas duas estadias nunca serao facturaveis.
+
+   147244 e do Pedro Busato, folio 144254, reserva 59-6090859. O mesmo
+   hospede tinha uma segunda fatura, a 147245 (folio 144265, reserva
+   59-6091212), que foi anulada pela NC 4176 por 'direito de arrependimento'.
+   A Hotelbeds diz agora que tambem esta reserva foi cancelada sem encargo.
+   Tudo aponta para que o hospede tenha cancelado as DUAS reservas e so uma
+   tenha sido anulada na contabilidade.
+
+   ESTADO CONTABILISTICO A 04-12: nenhuma das tres tem nota de credito
+   associada no InvoiceXpress (verificado com get_related_documents nas tres).
+   Estao abertas, somando 320,68 EUR que a Hotelbeds nao vai pagar.
+
+   DECISAO QUE FALTA, E DO UTILIZADOR:
+      (a) aceitar o que a Hotelbeds diz e emitir nota de credito para as
+          tres, fechando os 320,68 EUR; ou
+      (b) contestar, se houver prova de que alguma das reservas nao foi um
+          cancelamento gratuito (por exemplo politica de no-show ou
+          cancelamento tardio que permita cobrar).
+   Nao reenviei nem alterei valores: num erro 52000 nao se adivinha, e aqui
+   a causa e comercial e nao de formato.
+
+   ESTADO NO REGISTO: 60 'uploaded' e 3 'rejected', com a mensagem exacta do
+   portal na nota de cada uma, para ninguem as reenviar por engano.
+
+   Resposta do portal guardada em:
+      hotelbeds_05-11_02-12_RESPOSTA_PORTAL_04-12.csv
+
 ==============================================================================
-CONCLUSAO: lote pronto a carregar, 63 faturas / 12.761,10 EUR.
-Nenhum erro bloqueante e nada a aguardar: as 4 situacoes ficaram resolvidas
-e o periodo vai ate 02-12, como pedido.
-As 3 anuladas sem reemissao sao para esquecer - nada a cobrar.
-Depois do carregamento, confirmar para o registo passar a 'uploaded'.
+CONCLUSAO: lote carregado em 04-12. 60 faturas aceites, 12.440,42 EUR.
+Tres recusadas (320,68 EUR) porque a Hotelbeds considera as reservas
+canceladas sem valor a pagar. Falta decidir se se emite nota de credito
+para as tres ou se se contesta. Ver secao 13.
 ==============================================================================

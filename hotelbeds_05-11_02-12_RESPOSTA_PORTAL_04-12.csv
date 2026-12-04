@@ -1,0 +1,15 @@
+﻿Name;Emission;Processed;No processed;
+hotelbeds_05-11_02-12_COM_IVA.csv;Fri Dec 04 12:43:04 CET 2026;60;3;
+
+Error;Invoice number;Step;Code;Description;
+1;146933;Upload;52000;Erro ao validar as regras de negócio personalizadas: foram detectados 2 erros;
+2;146934;Upload;52000;Erro ao validar as regras de negócio personalizadas: foram detectados 2 erros;
+3;147244;Upload;52000;Erro ao validar as regras de negócio personalizadas: foram detectados 2 erros;
+
+Business rules;Invoice number;Description;
+1;146933;MSG_HOTELBEDS_FACTURA_WS - A fatura com o número "146933" devolveu erro do serviço web com a mensagem "Invoice NOT Matched";
+2;146933;MSG_HOTELBEDS_LINEAFACTURA_WS - A fatura com a reserva "59-6032879" devolveu um erro do serviço web com a mensagem "Booking cancelled without charge pending" e o código "E003" ;
+3;146934;MSG_HOTELBEDS_FACTURA_WS - A fatura com o número "146934" devolveu erro do serviço web com a mensagem "Invoice NOT Matched";
+4;146934;MSG_HOTELBEDS_LINEAFACTURA_WS - A fatura com a reserva "59-5857323" devolveu um erro do serviço web com a mensagem "Booking cancelled without charge pending" e o código "E003" ;
+5;147244;MSG_HOTELBEDS_FACTURA_WS - A fatura com o número "147244" devolveu erro do serviço web com a mensagem "Invoice NOT Matched";
+6;147244;MSG_HOTELBEDS_LINEAFACTURA_WS - A fatura com a reserva "59-6090859" devolveu um erro do serviço web com a mensagem "Booking cancelled without charge pending" e o código "E003" ;
