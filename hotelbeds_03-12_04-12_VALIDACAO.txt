@@ -1,0 +1,163 @@
+==============================================================================
+HOTELBEDS - RELATORIO DE VALIDACAO DO LOTE 03-12 a 04-12 (2026)
+Hotel Oslo, Lda - Coimbra | Cliente: HotelBeds Spain, S.L.U. (NIF B-28916765)
+Gerado em: 04-12-2026 13:00:56 UTC
+==============================================================================
+
+1. RESUMO
+------------------------------------------------------------------------------
+   Periodo de EMISSAO: 03-12-2026 a 04-12-2026
+   (continua o lote 05-11/02-12, que terminou com as reemissoes de 02-12)
+
+   Faturas Hotelbeds emitidas no periodo ....... 7
+
+   Foram separadas em DOIS ficheiros, de proposito:
+
+   A) hotelbeds_03-12_04-12_COM_IVA.csv .......... 4 faturas
+      7 linhas | 542,38 EUR
+      Faturas novas, sem historico de recusa. Carregar normalmente.
+
+   B) hotelbeds_03-12_04-12_REEMISSOES_COM_IVA.csv  3 faturas
+      3 linhas | 320,68 EUR
+      Reemissoes das 3 faturas que a Hotelbeds recusou em 04-12.
+      Carregar SO depois de ler o ponto 3. Podem ser recusadas outra vez.
+
+   Soma dos dois: 863,06 EUR, que e o total das 7 faturas do periodo.
+
+2. AS QUATRO FATURAS NOVAS (ficheiro A)
+------------------------------------------------------------------------------
+   148107 | 03-12-2026 | folio 143865 | 59-6079283
+      HAILTON DE PAULA | 2 noite(s) | 147,45 EUR
+   148143 | 04-12-2026 | folio 144304 | 59-6092668
+      MONTSERRAT SEMPERE BANUS | 1 noite(s) | 73,72 EUR
+   148144 | 04-12-2026 | folio 143644 | 59-6072455
+      RENE BERNARD | 3 noite(s) | 205,21 EUR
+   148145 | 04-12-2026 | folio 143364 | 59-6062560
+      DIOGO FILIPE DE JESUS FRAGOSO | 1 noite(s) | 116,00 EUR
+
+   Nada a assinalar: todas com nome de hospede e booking preenchidos,
+   todas as noites com numero de quarto, nenhuma data a corrigir.
+
+3. AS TRES RECUSADAS - o que aconteceu desde 04-12 de manha
+------------------------------------------------------------------------------
+   O carregamento de 04-12 12:43 CET aceitou 60 faturas e recusou 3, com
+   erro 52000 e a regra de negocio 'Booking cancelled without charge
+   pending' (codigo E003) para cada reserva.
+
+   3.1 CONFIRMADO: as tres FORAM anuladas por nota de credito
+       Verificado com get_related_documents em cada uma:
+          146934 (117,60) -> NC OS2014/4216
+          146933 (109,60) -> NC OS2014/4217
+          147244 ( 93,48) -> NC OS2014/4218
+       Soma 320,68 EUR, exactamente o valor recusado. A intuicao do
+       utilizador estava certa: ficaram anuladas.
+
+   3.2 MAS NAO FICOU SO ASSIM: foram tambem REEMITIDAS, hoje, entre as
+       12:00 e as 12:07, logo depois das notas de credito. E o ponto
+       importante deste relatorio, porque muda a decisao:
+
+          nova     substitui   folio    booking RECUSADO -> booking NOVO
+          148168     146934    138210   59-5857323 -> 59-5931578
+          148169     146933    142608   59-6032879 -> 59-6041456
+          148170     147244    144254   59-6090859 -> 59-6091212
+
+       Valores, folios, hospedes, noites e quartos iguais aos das
+       recusadas. O que mudou em todas foi A REFERENCIA DE RESERVA.
+
+       Isto NAO e uma reemissao cega. Se fosse o mesmo booking, a recusa
+       repetir-se-ia de certeza. Mudando o booking, a leitura passa a ser:
+       as faturas apontavam para a reserva errada, e nao que as estadias
+       nao eram facturaveis.
+
+   3.3 O caso do Pedro Busato encaixa, e e o que da mais confianca
+       Havia duas faturas para o mesmo hospede:
+          147244 | folio 144254 | booking 59-6090859 | noite 11-11
+          147245 | folio 144265 | booking 59-6091212 | noite 12-11
+       A 147245 foi anulada em 14-11 pela NC 4176, por 'direito de
+       arrependimento'. A Hotelbeds recusou a 147244 dizendo que
+       59-6090859 estava cancelada sem encargo.
+       Ora a 148170 factura agora o folio 144254 contra 59-6091212 - a
+       OUTRA reserva. Ou seja: os bookings estavam trocados entre os dois
+       folios. O cancelamento gratuito era do 59-6090859, que e o que a
+       Hotelbeds confirma. Tudo bate.
+
+   3.4 RECOMENDACAO
+       Submeter o ficheiro B. O risco e nulo: se a Hotelbeds voltar a
+       recusar, nada e carregado e o ficheiro de erros volta a dizer
+       porque, com o detalhe das regras de negocio - foi assim que se
+       chegou a esta explicacao. E se aceitar, entram 320,68 EUR que de
+       outro modo ficariam perdidos.
+       Submeter em separado, e nao junto com o ficheiro A, para que uma
+       recusa das tres nao se misture com as quatro novas na leitura do
+       relatorio de erros.
+
+       Se forem recusadas outra vez, entao sim: a conclusao e que as
+       estadias nao sao facturaveis a Hotelbeds e as reemissoes tem de ser
+       anuladas por nota de credito, fechando o assunto.
+
+4. REGRAS APLICADAS (formato do portal Hotelbeds)
+------------------------------------------------------------------------------
+   - 16 colunas, separador ';', decimal ',', datas dd-mm-aaaa
+   - UTF-8 SEM BOM, sem linha de cabecalho
+   - Uma linha por noite/quarto; Nº Days/Nights = 1; Quantity = 1
+   - Valores COM IVA incluido; IVA 6% (RED), Tax Type = VAT, Moeda EUR
+   - Invoice type = F em todas as linhas dos dois ficheiros
+   - Costumer Name = nome do hospede (nunca 'Hotelbeds')
+   - Apenas linhas de alojamento ('Quartos')
+
+5. VERIFICACOES AUTOMATICAS AOS FICHEIROS JA ESCRITOS
+------------------------------------------------------------------------------
+   Ficheiro A (4 novas):
+      [OK] 7 linhas, todas com 16 colunas
+      [OK] UTF-8 SEM BOM (verificado ao byte)
+      [OK] soma(Line total) == Invoice total em 4/4
+      [OK] Total = 542,38 EUR
+      [OK] Nenhuma linha com Booking Nº ou Costumer Name vazio
+      [OK] Nenhum 'Hotelbeds' no campo do nome do hospede
+      [OK] Datas a corrigir pela regra 110004: 0
+
+   Ficheiro B (3 reemissoes):
+      [OK] 3 linhas, todas com 16 colunas
+      [OK] UTF-8 SEM BOM (verificado ao byte)
+      [OK] soma(Line total) == Invoice total em 3/3
+      [OK] Total = 320,68 EUR
+      [OK] Nenhuma linha com Booking Nº ou Costumer Name vazio
+      [OK] Nenhum 'Hotelbeds' no campo do nome do hospede
+      [OK] Datas a corrigir pela regra 110004: 0
+
+6. AJUSTES DE ARREDONDAMENTO
+------------------------------------------------------------------------------
+   Ficheiro A: 2 fatura(s) com ajuste de centimo
+      148107: 0,01 EUR
+      148144: 0,01 EUR
+   Ficheiro B: 0 (nenhuma - todas de linha unica)
+
+7. PONTOS A CONFIRMAR
+------------------------------------------------------------------------------
+   7.1 A 148170 tem a noite de 11-11 sem numero de quarto no
+       InvoiceXpress (o campo fica '11/11/2026-'), tal como a 147244 que
+       substitui. Nao afecta o CSV, que nao tem coluna de quarto.
+
+   7.2 Decisao sobre o ficheiro B, ver ponto 3.4.
+
+   7.3 O lote 17-09/07-10 (65 faturas) continua 'prepared' no registo
+       desde 07-10, sem confirmacao de carregamento. Submeta-o outra vez:
+       se vier erro 110006 em todas as linhas, ja estava carregado e fica
+       confirmado; se carregar, era o que faltava. Nos dois casos nao ha
+       duplicacao possivel.
+
+8. FICHEIROS
+------------------------------------------------------------------------------
+   hotelbeds_03-12_04-12_COM_IVA.csv ............. ficheiro A, carregar
+   hotelbeds_03-12_04-12_REEMISSOES_COM_IVA.csv .. ficheiro B, ver 3.4
+   hotelbeds_03-12_04-12_revisao.xlsx ............ os dois, em 2 folhas
+                                                   (B a azul, em baixo)
+   hotelbeds_03-12_04-12_VALIDACAO.txt ........... este relatorio
+   hotelbeds_upload_registry.csv .................. registo anti-duplicacao
+
+==============================================================================
+CONCLUSAO: 4 faturas novas prontas a carregar (542,38 EUR).
+As 3 recusadas foram anuladas E reemitidas com reserva diferente; vale a
+pena tentar o ficheiro B, porque uma nova recusa nao custa nada e o
+ficheiro de erros diria a razao.
+==============================================================================
